@@ -1,0 +1,5 @@
+../Core/Src/protocol.c:4:9:crc8	12	static
+../Core/Src/protocol.c:15:6:parser_init	0	static
+../Core/Src/protocol.c:17:6:parser_feed	16	static
+../Core/Src/protocol.c:45:6:parser_check_timeout	0	static
+../Core/Src/protocol.c:53:9:packet_build	16	static

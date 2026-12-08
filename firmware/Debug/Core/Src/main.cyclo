@@ -1,0 +1,5 @@
+../Core/Src/main.c:464:6:StartDefaultTask	1
+../Core/Src/main.c:160:6:SystemClock_Config	4
+../Core/Src/main.c:81:5:main	14
+../Core/Src/main.c:485:6:HAL_TIM_PeriodElapsedCallback	2
+../Core/Src/main.c:503:6:Error_Handler	1

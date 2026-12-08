@@ -1,0 +1,10 @@
+../Core/Src/app.c:243:13:usb_tx	24	static
+../Core/Src/app.c:226:13:TaskButton	40	static
+../Core/Src/app.c:141:13:TaskControl	80	static
+../Core/Src/app.c:82:13:status_get	24	static
+../Core/Src/app.c:313:13:TaskComm	160	static
+../Core/Src/app.c:343:13:TaskDisplay	96	static
+../Core/Src/app.c:109:6:HAL_GPIO_EXTI_Callback	16	static,ignoring_inline_asm
+../Core/Src/app.c:127:6:app_tim_period_elapsed	0	static
+../Core/Src/app.c:132:6:app_cdc_rx_isr	16	static,ignoring_inline_asm
+../Core/Src/app.c:397:6:app_init	24	static,ignoring_inline_asm
