@@ -37,7 +37,7 @@ PC->MCU: `0x01` SP(u16), `0x02` Kp,Ki(float32 LE x2), `0x03` mode(u8), `0x04` du
 MCU->PC: `0x81` telemetri 22 byte (`<IHHHHBBHHHH`), `0x82` ACK `[cmd][status]`.
 
 ## Build firmware
-Lihat `docs/SETUP_CUBEMX.md`. Ringkas: generate dari `.ioc`, salin file `firmware/Core`, edit blok USER CODE, Build (Ctrl+B), flash lewat ST-Link V2.
+generate dari `.ioc`, salin file `firmware/Core`, edit blok USER CODE, Build (Ctrl+B), flash lewat ST-Link V2.
 
 ## Menjalankan HMI
 ```
