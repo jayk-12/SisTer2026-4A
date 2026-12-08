@@ -1,3 +1,4 @@
+# SisTer2026-K4A — Pengendali Cahaya LDR + PWM (STM32F103 Blue Pill, FreeRTOS)
 
 ## Isi repo
 | Folder/file | Isi |
@@ -44,3 +45,4 @@ cd hmi && pip install -r requirements.txt && python hmi.py
 python test_protocol.py            # uji lokal
 python test_protocol.py COM5       # fuzz 1000 paket rusak ke perangkat
 ```
+Video: <tautan>
