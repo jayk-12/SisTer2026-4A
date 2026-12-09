@@ -1,4 +1,4 @@
-# SisTer2026-K4A — Pengendali Cahaya LDR + PWM (STM32F103 Blue Pill, FreeRTOS)
+# SisTer2026-K4A — Pengendali Cahaya LDR + PWM
 
 ## Isi repo
 | Folder/file | Isi |
