@@ -1,0 +1,19 @@
+\documentclass[border=6pt,tikz]{standalone}
+\usepackage[T1]{fontenc}
+\usetikzlibrary{arrows}
+\begin{document}
+\begin{tikzpicture}[font=\scriptsize,>=stealth]
+\node[draw,minimum width=18mm,minimum height=6mm] at (0.0,0) {Tombol};\draw[dashed] (0.0,-0.3)--(0.0,-5.58);
+\node[draw,minimum width=18mm,minimum height=6mm] at (2.5,0) {ISR EXTI};\draw[dashed] (2.5,-0.3)--(2.5,-5.58);
+\node[draw,minimum width=18mm,minimum height=6mm] at (5.0,0) {TaskButton};\draw[dashed] (5.0,-0.3)--(5.0,-5.58);
+\node[draw,minimum width=18mm,minimum height=6mm] at (7.5,0) {TaskControl};\draw[dashed] (7.5,-0.3)--(7.5,-5.58);
+\draw[->] (0.0,-1.02)--node[above,inner sep=1pt]{falling edge}(2.5,-1.02);
+\draw[->] (2.5,-1.4400000000000002)--++(0.5,0)--++(0,-0.25)--(2.5,-1.6900000000000002);\node[anchor=west,fill=white,inner sep=1pt] at (3.05,-1.57) {debounce 50 ms};
+\draw[->] (2.5,-2.2600000000000002)--node[above,inner sep=1pt]{semaphore}(5.0,-2.2600000000000002);
+\draw[->] (5.0,-2.8800000000000003)--node[above,inner sep=1pt]{queue}(7.5,-2.8800000000000003);
+\draw[->] (7.5,-3.3000000000000003)--++(0.5,0)--++(0,-0.25)--(7.5,-3.5500000000000003);\node[anchor=west,fill=white,inner sep=1pt] at (8.05,-3.4300000000000006) {ubah mode/SP};
+\draw[dashed] (-0.9,-3.92)--(8.4,-3.92);\node[anchor=west,font=\scriptsize\bfseries] at (-0.9,-4.17) {alt: pantulan $<$ 50 ms};
+\draw[->] (0.0,-4.74)--node[above,inner sep=1pt]{edge}(2.5,-4.74);
+\draw[->] (2.5,-5.16)--++(0.5,0)--++(0,-0.25)--(2.5,-5.41);\node[anchor=west,fill=white,inner sep=1pt] at (3.05,-5.29) {diabaikan};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,39 @@
+\documentclass[border=6pt,tikz]{standalone}
+\usepackage[T1]{fontenc}
+\usetikzlibrary{arrows}
+\begin{document}
+\begin{tikzpicture}[font=\scriptsize,>=stealth,e/.style={draw,minimum width=17mm,minimum height=7mm},p/.style={draw,circle,align=center,minimum size=19mm,inner sep=0pt},d/.style={draw,double,minimum width=24mm,minimum height=7mm},l/.style={fill=white,inner sep=1pt,align=center}]
+\node[e] (ldr) at (0,6) {LDR};
+\node[p] (p1) at (3.2,6) {P1\\Akuisisi\\LDR};
+\node[d] (d3) at (7,6) {D3 Buffer ADC};
+\node[p] (p2) at (11,4) {P2\\Kontrol PI\\dan FSM};
+\node[e] (led) at (14.3,4) {LED};
+\node[e] (btn) at (0,4) {Tombol};
+\node[p] (p4) at (3.2,4) {P4\\Tombol};
+\node[d] (d2) at (7,3) {D2 Antrean};
+\node[e] (pc) at (0,0.8) {HMI PC};
+\node[p] (p3) at (3.8,0.8) {P3\\Komuni-\\kasi};
+\node[d] (d1) at (8.2,0.8) {D1 Status};
+\node[p] (p5) at (11.6,0.8) {P5\\Tampilan\\dan lux};
+\node[e] (bh) at (14.8,1.8) {BH1750};
+\node[e] (ol) at (14.8,-0.2) {OLED};
+\draw[->] (ldr)--node[l]{tegangan}(p1);
+\draw[->] (p1)--node[l]{sampel}(d3);
+\draw[->] (d3)--node[l]{16 sampel}(p2);
+\draw[->] (btn)--node[l]{sinyal}(p4);
+\draw[->] (p4)--node[l]{event}(d2);
+\draw[->] (d2)--node[l]{perintah}(p2);
+\draw[->] (p2)--node[l]{PWM}(led);
+\draw[->] ([yshift=2mm]pc.east)--node[l,above]{paket}([yshift=2mm]p3.west);
+\draw[->] ([yshift=-2mm]p3.west)--node[l,below]{telemetri, ACK}([yshift=-2mm]pc.east);
+\draw[->] (p3)--node[l]{perintah}(d2);
+\draw[->] (d1)--node[l]{status}(p3);
+\draw[->] (p2)--node[l]{status}(d1);
+\draw[->] ([yshift=2mm]d1.east)--node[l,above]{status}([yshift=2mm]p5.west);
+\draw[->] ([yshift=-2mm]p5.west)--node[l,below]{lux}([yshift=-2mm]d1.east);
+\draw[->] (bh) to[bend right=15] node[l]{lux}(p5);
+\draw[->] (p5) to[bend right=15] node[l]{perintah ukur}(bh);
+\draw[->] (p5)--node[l]{tampilan}(ol);
+\end{tikzpicture}
+
+\end{document}

@@ -1,0 +1,20 @@
+\documentclass[border=6pt,tikz]{standalone}
+\usepackage[T1]{fontenc}
+\usetikzlibrary{arrows}
+\begin{document}
+\begin{tikzpicture}[font=\scriptsize,>=stealth,s/.style={draw,rounded corners=3mm,align=center,minimum width=27mm,minimum height=12mm},l/.style={fill=white,inner sep=1.5pt,align=center}]
+\node[s] (i) at (0,0) {\textbf{IDLE}\\duty = 0};
+\node[s] (a) at (-5,-3.6) {\textbf{AUTO}\\duty = PI(SP, ADC)};
+\node[s] (m) at (5,-3.6) {\textbf{MANUAL}\\duty = duty\_manual};
+\node[s] (f) at (0,-7.2) {\textbf{SENSOR\_FAULT}\\duty = 0};
+\fill (0,1.5) circle(2pt); \draw[->] (0,1.5)--node[right]{boot / integ = 0}(i);
+\draw[->] (i)--node[l]{0,5 s [!manual]}(a);
+\draw[->] (i)--node[l]{0,5 s [manual]}(m);
+\draw[->] ([yshift=2mm]a.east)--node[above]{mode [manual]}([yshift=2mm]m.west);
+\draw[->] ([yshift=-2mm]m.west)--node[below]{mode [!manual] / integ = duty\_manual}([yshift=-2mm]a.east);
+\draw[->] (a)--node[l]{ADC di luar\\rentang 1 s\\/ integ = 0}(f);
+\draw[->] (m)--node[l]{ADC di luar\\rentang 1 s\\/ integ = 0}(f);
+\draw[->] (f.west) -- (-8,-7.2) -- node[l]{ADC normal\\2 s\\/ integ = 0} (-8,0) -- (i.west);
+\end{tikzpicture}
+
+\end{document}

@@ -1,0 +1,23 @@
+\documentclass[border=6pt,tikz]{standalone}
+\usepackage[T1]{fontenc}
+\usetikzlibrary{arrows}
+\begin{document}
+\begin{tikzpicture}[font=\scriptsize,>=stealth,e/.style={draw,minimum width=19mm,minimum height=8mm,align=center},l/.style={fill=white,inner sep=1pt,align=center}]
+\node[draw,circle,align=center,minimum size=28mm] (s) at (0,0) {0\\Sistem\\Pengendali\\Cahaya};
+\node[e] (pc) at (-6,0) {HMI PC};
+\node[e] (btn) at (-4.6,2.4) {Tombol 1, 2};
+\node[e] (ldr) at (0,3.2) {LDR};
+\node[e] (bh) at (5,2.4) {BH1750};
+\node[e] (led) at (5.6,-0.4) {LED};
+\node[e] (ol) at (4.2,-2.6) {OLED};
+\draw[->] ([yshift=3mm]pc.east) -- node[l]{perintah} ([yshift=3mm]s.west);
+\draw[->] ([yshift=-3mm]s.west) -- node[l]{telemetri, ACK} ([yshift=-3mm]pc.east);
+\draw[->] (btn) -- node[l]{falling edge} (s);
+\draw[->] (ldr) -- node[l]{tegangan analog} (s);
+\draw[->] (bh) to[bend right=12] node[l]{data lux} (s);
+\draw[->] (s) to[bend right=12] node[l]{perintah ukur} (bh);
+\draw[->] (s) -- node[l]{PWM} (led);
+\draw[->] (s) -- node[l]{data tampilan} (ol);
+\end{tikzpicture}
+
+\end{document}

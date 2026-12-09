@@ -1,0 +1,28 @@
+\documentclass[border=6pt,tikz]{standalone}
+\usepackage[T1]{fontenc}
+\usetikzlibrary{arrows}
+\begin{document}
+\begin{tikzpicture}[font=\scriptsize,>=stealth]
+\node[draw,minimum width=18mm,minimum height=6mm] at (0.0,0) {HMI PC};\draw[dashed] (0.0,-0.3)--(0.0,-10.54);
+\node[draw,minimum width=18mm,minimum height=6mm] at (3.6,0) {ISR USB};\draw[dashed] (3.6,-0.3)--(3.6,-10.54);
+\node[draw,minimum width=18mm,minimum height=6mm] at (7.2,0) {TaskComm};\draw[dashed] (7.2,-0.3)--(7.2,-10.54);
+\node[draw,minimum width=18mm,minimum height=6mm] at (10.8,0) {TaskControl};\draw[dashed] (10.8,-0.3)--(10.8,-10.54);
+\node[draw,minimum width=18mm,minimum height=6mm] at (14.4,0) {PWM};\draw[dashed] (14.4,-0.3)--(14.4,-10.54);
+\draw[->] (0.0,-1.02)--node[above,inner sep=1pt]{paket SET\_SP}(3.6,-1.02);
+\draw[->] (3.6,-1.6400000000000001)--node[above,inner sep=1pt]{stream buffer}(7.2,-1.6400000000000001);
+\draw[->] (7.2,-2.06)--++(0.5,0)--++(0,-0.25)--(7.2,-2.31);\node[anchor=west,fill=white,inner sep=1pt] at (7.75,-2.1900000000000004) {cek LEN, CRC};
+\draw[->] (7.2,-2.8800000000000003)--node[above,inner sep=1pt]{queue ctrlQ}(10.8,-2.8800000000000003);
+\draw[->] (7.2,-3.5000000000000004)--node[above,inner sep=1pt]{ACK OK}(0.0,-3.5000000000000004);
+\draw[->] (10.8,-3.92)--++(0.5,0)--++(0,-0.25)--(10.8,-4.17);\node[anchor=west,fill=white,inner sep=1pt] at (11.350000000000001,-4.05) {FSM + PI (100 ms)};
+\draw[->] (10.8,-4.74)--node[above,inner sep=1pt]{set CCR}(14.4,-4.74);
+\draw[->] (7.2,-5.36)--node[above,inner sep=1pt]{telemetri (100 ms)}(0.0,-5.36);
+\draw[dashed] (-0.9,-5.78)--(15.3,-5.78);\node[anchor=west,font=\scriptsize\bfseries] at (-0.9,-6.03) {alt: CRC salah / LEN tidak valid};
+\draw[->] (0.0,-6.6000000000000005)--node[above,inner sep=1pt]{paket rusak}(3.6,-6.6000000000000005);
+\draw[->] (3.6,-7.220000000000001)--node[above,inner sep=1pt]{stream buffer}(7.2,-7.220000000000001);
+\draw[->] (7.2,-7.640000000000001)--++(0.5,0)--++(0,-0.25)--(7.2,-7.890000000000001);\node[anchor=west,fill=white,inner sep=1pt] at (7.75,-7.7700000000000005) {tolak, counter++};
+\draw[->] (7.2,-8.46)--node[above,inner sep=1pt]{telemetri berisi counter}(0.0,-8.46);
+\draw[dashed] (-0.9,-8.88)--(15.3,-8.88);\node[anchor=west,font=\scriptsize\bfseries] at (-0.9,-9.13) {alt: paket terpotong};
+\draw[->] (0.0,-9.7)--node[above,inner sep=1pt]{sebagian byte}(7.2,-9.7);
+\draw[->] (7.2,-10.12)--++(0.5,0)--++(0,-0.25)--(7.2,-10.37);\node[anchor=west,fill=white,inner sep=1pt] at (7.75,-10.249999999999998) {timeout 50 ms, reset};
+\end{tikzpicture}
+\end{document}
