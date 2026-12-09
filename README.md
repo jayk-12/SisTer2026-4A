@@ -5,7 +5,6 @@
 |---|---|
 | `firmware/Core/Src, Inc` | Kode aplikasi (app, protocol, bh1750). Disalin ke proyek CubeIDE hasil generate |
 | `hmi/` | HMI Python (`hmi.py`), protokol, uji paket |
-| `arduino/` | Sketch Arduino IDE untuk uji cepat rangkaian (TIDAK memenuhi W3, bukan untuk dinilai) |
 | `docs/SETUP_CUBEMX.md` | Langkah CubeMX + CubeIDE lengkap |
 | `docs/WIRING.md` | Skema dan perakitan breadboard |
 | `docs/DFD_MAPPING.md` | Context diagram, DFD level 1, tabel pemetaan (untuk slide dosen) |
