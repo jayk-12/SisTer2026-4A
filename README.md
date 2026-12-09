@@ -45,4 +45,4 @@ cd hmi && pip install -r requirements.txt && python hmi.py
 python test_protocol.py            # uji lokal
 python test_protocol.py COM5       # fuzz 1000 paket rusak ke perangkat
 ```
-Video: <tautan>
+Video: https://youtu.be/VUFpCu0RU9w?si=IWddSMIgh2DRIQJH
