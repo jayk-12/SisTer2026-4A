@@ -1,4 +1,4 @@
-# CHECKLIST W1-W8 (isi kolom Video dan Laporan sebelum 9 Des)
+# CHECKLIST W1-W8
 
 | Butir | Lokasi di kode | Video (menit) | Laporan (bagian) |
 |---|---|---|---|
